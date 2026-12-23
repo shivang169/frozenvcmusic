@@ -1,19 +1,25 @@
-import glob
-from os.path import dirname, isfile
+
+import time
+from pyrogram import filters
+from pyrogram.types import Message
+from pyrogram.enums import ParseMode
+
+from your_bot import app
 
 
-def __list_all_modules():
-    work_dir = dirname(__file__)
-    mod_paths = glob.glob(work_dir + "/*/*.py")
+@app.on_message(filters.command("ping", prefixes="."))
+async def ping(_, message: Message):
+    start = time.time()
 
-    all_modules = [
-        (((f.replace(work_dir, "")).replace("/", "."))[:-3])
-        for f in mod_paths
-        if isfile(f) and f.endswith(".py") and not f.endswith("__init__.py")
-    ]
+    msg = await message.reply_text("🏓 Checking Ping...")
 
-    return all_modules
+    end = time.time()
+    ping_ms = (end - start) * 1000
 
+    await msg.edit_text(
+        f"🏓 **PONG!**\n\n"
+        f"⚡ **Ping:** `{ping_ms:.2f} ms`\n"
+        f"🤖 **Status:** Online\n"
+        f"🎵 **Music Bot:** Running"
+    )
 
-ALL_MODULES = sorted(__list_all_modules())
-__all__ = ALL_MODULES + ["ALL_MODULES"]
